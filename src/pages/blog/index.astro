@@ -6,7 +6,6 @@ import Tag from '../../components/Tag.astro';
 const blogPosts = await getCollection('blog', ({ data }) => {
   return data.draft !== true;
 });
-console.log('Post IDs:', blogPosts.map(p => p.id ?? p.slug));
 
 // Sort by publish date, newest first
 const sortedPosts = blogPosts.sort(
