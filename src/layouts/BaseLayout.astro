@@ -1,0 +1,54 @@
+---
+import "../styles/global.css";
+import Footer from "../components/Footer.astro";
+import Navigation from "../components/Navigation.astro";
+
+interface Props {
+  pageTitle: string;
+  subtitle?: string;
+}
+
+const { pageTitle, subtitle } = Astro.props;
+const title = "Max Louthain";
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<script src="https://cdn.jsdelivr.net/npm/@tailwindplus/elements@1" type="module"></script>
+
+		<title>{ title } | { pageTitle }</title>
+
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&family=Kumbh+Sans:wght,YOPQ@100..900,300&family=Lexend+Deca:wght@100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Sen:wght@400..800&display=swap" rel="stylesheet">
+
+		<slot name="head" />
+  	</head>
+	<body>
+		
+		<Navigation />
+
+		<div class="py-24 sm:py-32">
+				<div class="mx-auto max-w-7xl px-6 lg:px-8">
+					<div class="mx-auto max-w-2xl text-center">
+						<h2 class="text-4xl font-semibold tracking-tight text-balancesm:text-5xl">{ pageTitle }</h2>
+						<p class="mt-2 text-lg/8">{ subtitle }</p>
+					</div>
+			<br>
+		</div>
+
+		<div class="max-w-4xl mx-auto px-4 py-8 text-lg">
+			<slot />
+
+			<div class="mt-32">
+				<Footer />
+			</div>
+
+		</div>
+	</body>
+</html>
+

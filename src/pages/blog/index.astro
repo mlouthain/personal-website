@@ -1,0 +1,41 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Tag from '../../components/Tag.astro';
+
+const blogPosts = await getCollection('blog', ({ data }) => {
+  return data.draft !== true;
+});
+console.log('Post IDs:', blogPosts.map(p => p.id ?? p.slug));
+
+// Sort by publish date, newest first
+const sortedPosts = blogPosts.sort(
+  (a, b) => new Date(b.data.publishDate).valueOf() - new Date(a.data.publishDate).valueOf()
+);
+---
+
+<BaseLayout pageTitle="Posts">
+  <div class="max-w-4xl mx-auto px-4 py-8">
+    {sortedPosts.map((post) => (
+    <article class="pb-12">
+      <time class="text-charcoal">
+          {post.data.publishDate.toLocaleDateString()}
+        </time>
+        <h2 class="text-2xl font-semibold mb-3">
+          <a href={`/blog/${post.slug}`} class="text-af-blue hover:text-mint">
+            {post.data.pageTitle}
+          </a>
+        </h2>
+      <div>
+        {post.data.tags && (
+          <div class="flex flex-wrap gap-2 mt-2">
+            {post.data.tags.map((tag) => (
+              <Tag label={tag} />
+            ))}
+          </div>
+        )}
+      </div>
+    </article>
+  ))}
+  </div>
+</BaseLayout>

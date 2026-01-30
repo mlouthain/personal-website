@@ -1,0 +1,68 @@
+---
+const currentPath = Astro.url.pathname;
+
+const navItems = [
+  { href: '/about', label: 'About' },
+  { href: '/blog', label: 'Posts' }
+];
+
+function isActive(itemHref: string, currentPath: string): boolean {
+  // Exact match for home page
+  if (itemHref === '/' && currentPath === '/') return true;
+  // For other pages, check if current path starts with the item href
+  if (itemHref !== '/' && currentPath.startsWith(itemHref)) return true;
+  return false;
+}
+---
+
+<nav class="relative shadow-sm shadow-charcoal/10">
+  <div class="mx-auto max-w-7xl px-2 sm:px-6 lg:px-8">
+    <div class="relative flex h-20 justify-between">
+      <div class="absolute inset-y-0 left-0 flex items-center sm:hidden">
+        <!-- Mobile menu button -->
+        <button type="button" command="--toggle" commandfor="mobile-menu" class="relative inline-flex items-center justify-center rounded-md p-2 hover:bg-charcoal/10">
+          <span class="absolute -inset-0.5"></span>
+          <span class="sr-only">Open main menu</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" data-slot="icon" aria-hidden="true" class="size-6 in-aria-expanded:hidden">
+            <path d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" data-slot="icon" aria-hidden="true" class="size-6 not-in-aria-expanded:hidden">
+            <path d="M6 18 18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+      <div class="flex flex-1 items-center justify-center sm:items-stretch sm:justify-start">
+        <div class="hidden sm:ml-6 sm:flex sm:space-x-8">
+          {navItems.map((item) => (
+            <a 
+              href={item.href}
+              class={`inline-flex items-center border-b-2 px-1 pt-1 text-md font-medium ${
+                isActive(item.href, currentPath)
+                  ? 'border-brick text-brick'
+                  : 'border-transparent text-af-blue hover:border-af-blue hover:text-af-blue'
+              }`}
+            >
+              {item.label}
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+  <el-disclosure id="mobile-menu" hidden class="block sm:hidden">
+    <div class="space-y-1 pt-2 pb-4">
+      {navItems.map((item) => (
+        <a 
+          href={item.href}
+          class={`block border-l-4 py-2 pr-4 pl-3 text-base font-medium ${
+            isActive(item.href, currentPath)
+              ? 'border-brick text-brick'
+              : 'border-transparent text-af-blue hover:border-af-blue hover:text-af-blue'
+          }`}
+        >
+          {item.label}
+        </a>
+      ))}
+    </div>
+  </el-disclosure>
+</nav>

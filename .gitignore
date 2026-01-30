@@ -1,0 +1,11 @@
+dist/
+
+.astro/
+
+node_modules/
+
+*.log*
+
+.env
+
+.DS_Store

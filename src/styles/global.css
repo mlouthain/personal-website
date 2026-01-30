@@ -1,0 +1,26 @@
+@import "tailwindcss";
+@import "tailwindcss/preflight"
+@tailwind utilities;
+@plugin "@tailwindcss/typography";
+
+
+@theme {
+  --default-font-family: 'Sen', ui-sans-serif, system-ui, sans-serif;
+
+  --color-lace: #fff6e8;
+  --color-brick: #B35959;
+  --color-af-blue: #5995B3;
+  --color-mint: #59B376;
+  --color-charcoal: #4D4D4D;
+}
+
+@layer base {
+  * {
+    font-family: var(--default-font-family);
+    color: var(--color-charcoal);
+  }
+  html {
+    scrollbar-gutter: stable;
+    background-color: var(--color-lace);
+  }
+}
